@@ -1,0 +1,114 @@
+#include <iostream>
+#include <string>
+using namespace std;
+ 
+string nombre[3];
+float notas[3];
+ 
+void inicializar()
+{
+	for (int x=0; x<3; x++)
+	{
+		notas[x]=0;
+		nombre[x]="";
+	}
+	cout << "arreglos inicializados" << "\n";
+}
+ 
+void imprimir() 
+{
+	for (int x=0; x<3; x++)
+	{
+	cout << "Estudiante: "  << nombre[x]  << "Nota: " << notas[x]<< "\n";
+	}
+ 
+}
+ 
+void SolicitaDatos()
+{
+	for (int x=0; x<3; x++)
+	{
+	cout << "Ingrese el nombre: " << "\n";
+	cin >> nombre[x];
+	cout << "Ingrese la nota: "  << "\n";
+	cin >> notas[x];
+	}
+}
+ 
+void Buscar(){
+	string nuevonombre ="";
+	// usario ingrese el nombre que desea buscar
+	// ciclo for para recorrer el arreglo campo por campo
+	// comparar el nombre que ingreso el usuario con el nombre arreglo
+	cout << "Ingrese el nombre que desea buscar: " << "\n";
+	cin >> nuevonombre;
+	for (int x=0; x<3; x++)
+	{
+		if(nuevonombre == nombre[x]){
+			cout << "El Estudiante existe" << "Nota: " << notas[x];
+			return;
+		}
+	}
+	cout << "El estudiante no existe.\n";
+}
+void Modificar(){
+	string nuevonombre ="";
+	cout << "Ingrese el nombre del estudiante que deseas modificar: " << "\n";
+	cin >> nuevonombre;
+
+	for (int x=0; x<3; x++)
+	{
+		if(nuevonombre == nombre[x]){
+			cout << "Estudiante encontrado. \n"; 
+                        cout << "Nota actual: " << notas[x] << "\n";
+                        cout << "Ingrese la nota nueva: ";
+                        cin >> notas[x];
+                        cout << "Nota actualizada correctamente. \n";
+			return;
+		}
+	}
+	cout << "El estudiante no existe.\n";
+}
+
+
+ 
+int main(){
+    int opcion;
+    inicializar();
+    SolicitaDatos();
+
+    do {
+        cout << "\n===== MENU =====\n";
+        cout << "1. Ver lista de estudiantes\n";
+        cout << "2. Buscar estudiante\n";
+        cout << "3. Modificar nota\n";
+        cout << "4. Salir\n";
+        cout << "Elija una opción:\n ";
+        cin >> opcion;
+
+        switch(opcion){
+            case 1:
+                imprimir();
+                break;
+            case 2:
+                Buscar();
+                break;
+            case 3:
+                Modificar();
+                break;
+            case 4:
+                cout << "Saliendo del programa...\n";
+                break;
+            default:
+                cout << "Opción no válida. Intente de nuevo.\n";
+        }
+
+    } while(opcion != 4);
+
+    return 0;
+}
+//inicializar();
+//SolicitaDatos();
+//imprimir();
+//Buscar();
+//Modificar();
